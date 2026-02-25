@@ -35,9 +35,13 @@ export default function Calc() {
     }
  }
 
+ const removeLastChar = () =>{
+    setDisplay(display.slice(0, -1));
+ }
+
  const calculate = () =>{
     try {
-        const result = eval(display);
+        const result = eval(display.replace("x", "*").replace("÷", "/"));
         setDisplay(result.toString());
     } catch (error) {
         setDisplay("Error");
@@ -52,12 +56,12 @@ export default function Calc() {
                 {
                     keys.map((key,index)=>(
                         <li className="w-full" >
-                            <button  className="bg-slate-600 w-full rounded-sm py-1 text-sm flex items-center justify-center cursor-pointer hover:bg-slate-700 text-slate-300" onClick={()=> (key.value === '=' ? calculate() :  handleClick(key.value) ) }>{key.value}</button>
+                            <button  className="bg-slate-600 w-full rounded-sm py-1 text-sm flex items-center justify-center cursor-pointer hover:bg-slate-700 text-slate-300" onClick={()=> (key.value === '=' ? calculate() : key.value === 'C' ? removeLastChar() :  handleClick(key.value) ) }>{key.value}</button>
                         </li>
                     ))
                 }
             </ul>
-            <button className="bg-slate-700 mt-2 w-full rounded-sm py-1.5 text-sm flex items-center justify-center cursor-pointer hover:bg-slate-700 text-slate-300" onClick={()=> setDisplay("0")}>Clear</button>
+            <button className="bg-slate-700 mt-2 w-full rounded-sm py-1.5 text-sm flex items-center justify-center cursor-pointer hover:bg-slate-700 text-slate-300" onClick={()=> setDisplay("0")}>Refresh</button>
         </div>
     </div>
    </>
